@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { guessScope, parsePing, validateTarget } from '../server/probes.js';
+import { guessScope, parsePing, pingError, validateTarget } from '../server/probes.js';
 import { Summary } from '../server/stats.js';
 import { DAY, HOUR, MINUTE, Store } from '../server/store.js';
 import { health, verdict } from '../server/verdict.js';
@@ -15,6 +15,13 @@ test('ping output is read on Linux and Windows, in any language', () => {
   assert.equal(parsePing('Reply from 192.168.1.1: bytes=32 time<1ms TTL=64'), 1);
   assert.equal(parsePing('Reply from 192.168.1.5: Destination host unreachable.'), null);
   assert.equal(parsePing('1 packets transmitted, 0 received, 100% packet loss, time 0ms'), null);
+});
+
+test('a name that does not exist is told apart from silence', () => {
+  for (const text of ['ping: x: Name or service not known', 'ping: x: Name does not resolve', 'ping: x: Try again', 'Ping request could not find host x.']) {
+    assert.equal(pingError(text), 'Name not found', text);
+  }
+  assert.equal(pingError('1 packets transmitted, 0 received, 100% packet loss, time 0ms'), 'No reply');
 });
 
 test('addresses that could be read as options or are malformed are refused', () => {

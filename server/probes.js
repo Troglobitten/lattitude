@@ -17,6 +17,10 @@ export function parsePing(output) {
   return match ? Number(match[1].replace(',', '.')) : null;
 }
 
+/** The wording differs between glibc, musl (the Docker image) and Windows. */
+export const pingError = (output) =>
+  (/not known|name resolution|does not resolve|no usable address|try again|could not find/i.test(output) ? 'Name not found' : 'No reply');
+
 function ping(host, timeout) {
   const args = windows
     ? ['-n', '1', '-w', String(timeout), host]
@@ -29,8 +33,7 @@ function ping(host, timeout) {
       if (/not permitted|permission denied|lacking privilege/i.test(stderr)) {
         return resolve({ fault: 'Lattitude is not allowed to ping here. See "Ping is not permitted" in the README' });
       }
-      const unknown = /not known|name resolution|bad address|could not find/i.test(stderr + stdout);
-      resolve({ rtt: null, error: unknown ? 'Name not found' : 'No reply' });
+      resolve({ rtt: null, error: pingError(stderr + stdout) });
     });
   });
 }

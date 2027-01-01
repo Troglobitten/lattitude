@@ -25,7 +25,9 @@ for check in '{"kind":"ping","address":"127.0.0.1"}' '{"kind":"ping","address":"
   echo "  $check $answer"
   echo "$answer" | grep -q '"rtt":[0-9]'
 done
-call -d '{"kind":"ping","address":"no-such-name.invalid"}' "$url/api/test" | grep -q 'Name not found'
+answer=$(call -d '{"kind":"ping","address":"no-such-name.invalid"}' "$url/api/test")
+echo "  a name that does not exist: $answer"
+echo "$answer" | grep -q 'Name not found'
 
 echo '- replies are stored, and survive a new container'
 call -d '{"kind":"ping","address":"127.0.0.1","name":"Myself","interval":1}' "$url/api/targets" >/dev/null
