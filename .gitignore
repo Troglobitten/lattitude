@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Measurements
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Private notes and assistant files
+CLAUDE.md
+.claude/
+
+# Tools and systems
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

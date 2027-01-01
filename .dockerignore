@@ -1,0 +1,6 @@
+# Only what the image needs. Anything new has to be added here on purpose.
+*
+!package.json
+!LICENSE
+!server
+!public

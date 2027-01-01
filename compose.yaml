@@ -1,0 +1,25 @@
+services:
+  lattitude:
+    image: ghcr.io/troglobitten/lattitude:latest
+    container_name: lattitude
+    restart: unless-stopped
+    ports:
+      - "4528:4528"
+    volumes:
+      # Settings and history. Use a local disk, not a network share.
+      - lattitude-data:/data
+    # environment:
+      # Ask for this password (any user name works).
+      # LATTITUDE_PASSWORD: choose-something
+      # Days of history to keep.
+      # LATTITUDE_RETENTION_DAYS: 365
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  lattitude-data:

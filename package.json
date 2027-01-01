@@ -1,0 +1,16 @@
+{
+  "name": "lattitude",
+  "version": "0.1.0",
+  "description": "A friendly, self-hosted latency monitor. See how your connection behaves over time.",
+  "license": "MIT",
+  "author": "Troglobitten",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "demo": "node scripts/demo.js",
+    "test": "node --test"
+  }
+}
