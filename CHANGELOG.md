@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.1
+
+- Choose the user and group with `PUID` and `PGID`. Lattitude takes ownership of its data folder itself, so your own folder works without `chown`
+- Coming from 0.1.0? Use the new `compose.yaml`: it has extra `cap_add` lines
+
 ## 0.1.0
 
 The first version.

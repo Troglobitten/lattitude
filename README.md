@@ -63,6 +63,7 @@ Targets are managed on the page itself. These go in `compose.yaml`:
 
 | Variable | Default | Meaning |
 |---|---|---|
+| `PUID`, `PGID` | `1000` | The user and group that Lattitude runs as and that own the data |
 | `LATTITUDE_PASSWORD` | none | Ask for this password. Any user name works |
 | `LATTITUDE_RETENTION_DAYS` | `365` | Days of history to keep |
 | `PORT` | `4528` | Port inside the container |
@@ -84,7 +85,7 @@ There is no password by default, and anyone who can open the page can also add t
       net.ipv4.ping_group_range: "0 2147483647"
 ```
 
-**Your own folder for the data?** The container runs as user 1000, so the folder must belong to that user: `sudo chown -R 1000 <folder>`.
+**Your own folder for the data?** Replace `lattitude-data:/data` with `/your/folder:/data` and set `PUID` and `PGID` to your own user and group. `id <your user name>` shows them. Lattitude takes ownership of that folder itself, so give it one of its own.
 
 ## Start it without Docker
 

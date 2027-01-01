@@ -16,7 +16,7 @@ wait_for() {
 echo '- it starts as an ordinary user'
 compose up -d
 wait_for
-test "$(compose exec -T lattitude id -u)" != 0
+test "$(compose exec -T lattitude stat -c %u:%g /proc/1)" = 1000:1000
 curl -sf "$url/" | grep -q Lattitude
 
 echo '- every kind of check works without extra rights'
@@ -39,6 +39,20 @@ compose up -d --force-recreate
 wait_for
 call "$url/api/series?target=4&from=$((($(date +%s) - 600) * 1000))" | grep -q '"n":[1-9]'
 call "$url/api/state" | grep -q Myself
+
+echo '- a folder that root made is handed to PUID and PGID, other files in it are left alone'
+compose down -v
+sudo mkdir -m 755 "$folder/mine"
+sudo touch "$folder/mine/other.txt"
+sed -e "s#lattitude-data:/data#$folder/mine:/data#" -e 's/PUID: 1000/PUID: 1234/' -e 's/PGID: 1000/PGID: 100/' "$folder/compose.yaml" > "$folder/mine.yaml"
+docker compose -p mine -f "$folder/mine.yaml" up -d
+wait_for
+test "$(docker exec lattitude stat -c %u:%g /proc/1)" = 1234:100
+call -d '{"kind":"ping","address":"127.0.0.1"}' "$url/api/test" | grep -q '"rtt":[0-9]'
+sudo stat -c '  %u:%g %n' "$folder"/mine/*
+test "$(sudo stat -c %u:%g "$folder/mine/lattitude.db")" = 1234:100
+test "$(sudo stat -c %u:%g "$folder/mine/other.txt")" = 0:0
+docker compose -p mine -f "$folder/mine.yaml" down -v
 
 echo '- a folder it may not write to gives a clear message'
 mkdir -m 755 "$folder/locked"

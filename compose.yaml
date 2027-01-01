@@ -8,7 +8,10 @@ services:
     volumes:
       # Settings and history. Use a local disk, not a network share.
       - lattitude-data:/data
-    # environment:
+    environment:
+      # The user and group that own the data. Find yours with: id <your user name>
+      PUID: 1000
+      PGID: 1000
       # Ask for this password (any user name works).
       # LATTITUDE_PASSWORD: choose-something
       # Days of history to keep.
@@ -18,6 +21,12 @@ services:
       - /tmp
     cap_drop:
       - ALL
+    cap_add:
+      # Only used at the start: to hand over the data folder and then stop being root.
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETGID
+      - SETUID
     security_opt:
       - no-new-privileges:true
 

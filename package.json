@@ -1,6 +1,6 @@
 {
   "name": "lattitude",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A friendly, self-hosted latency monitor. See how your connection behaves over time.",
   "license": "MIT",
   "author": "Troglobitten",

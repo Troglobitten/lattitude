@@ -11,7 +11,7 @@ try {
   if (!unwritable && !taken) throw error;
   console.error(taken
     ? `Port ${config.port} is already in use. Choose another one with PORT.`
-    : `Lattitude cannot write to its data folder ${config.dataDir}. Give it to the user that runs Lattitude: chown -R ${process.getuid?.()} <folder>`);
+    : `Lattitude cannot write to its data folder ${config.dataDir}. Give that folder to user ${process.getuid?.()}, or set PUID and PGID to its owner`);
   process.exit(1);
 }
 console.log(`Lattitude ${app.version} is running on http://localhost:${app.port}`);
